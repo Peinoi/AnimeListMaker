@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>애니 목록표 메이커</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ===== 앱 헤더 ===== -->
+    <header id="app-header">
+        <div class="brand">애니메이션 목록 메이커</div>
+        <div class="header-actions">
+            <button class="btn btn-sm btn-outline-info" id="btn-save-img">🖼️ 이미지 저장</button>
+            <button class="btn btn-sm btn-outline-secondary" id="btn-settings">⚙️ 설정</button>
+        </div>
+    </header>
+
+    <!-- 설정 오버레이 -->
+    <div id="settings-overlay" class="settings-overlay"></div>
+
+    <!-- ===== 설정 패널 ===== -->
+    <aside id="settings-panel"></aside>
+
+    <!-- ===== 캡처 영역 (이미지 저장 범위: 메인헤더 ~ 푸터) ===== -->
+    <div id="capture-area">
+
+        <!-- 메인 헤더 -->
+        <div id="main-header">
+            <span class="title-icon"></span>
+            <div class="title-block">
+                <div class="list-title" id="list-title">2026년 2분기 애니 목록</div>
+            </div>
+        </div>
+
+        <!-- 아이템 컨트롤 바 (캡처 제외) -->
+        <div id="item-count-bar">
+            <span id="item-count-display">아이템 0개</span>
+            <button class="btn btn-sm btn-outline-success btn-icon" id="btn-add-item" title="아이템 추가">＋</button>
+            <button class="btn btn-sm btn-outline-danger btn-icon" id="btn-remove-item" title="마지막 아이템 삭제">－</button>
+            <span class="hint">드래그로 순서 변경 · 호버 → ✏️ 편집 / ✕ 삭제</span>
+        </div>
+
+        <!-- 메인 그리드 -->
+        <div id="main-area">
+            <div class="anime-grid" id="anime-grid"></div>
+        </div>
+
+        <!-- 푸터 -->
+        <footer id="main-footer">© 2026 애니 목록표</footer>
+
+    </div>
+
+    <!-- 아이템 편집 모달 -->
+    <div id="item-edit-overlay" class="item-edit-overlay"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="js/app.js"></script>
+
+</body>
+</html>
